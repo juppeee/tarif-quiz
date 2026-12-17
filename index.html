@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz: Tarifverhandlungen</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--navy:#264C84;--dark:#1B1B1F;--sky:#6DB6FF;--yellow:#FBAA19;--red:#FA5757;--green:#1F7A5C;--strasse:clamp(64px,11vh,96px)}
+body{font:18px/1.4 Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dark);background:var(--sky);min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,.zahl,svg text,.btn{font-family:"Arial Black","Segoe UI Black",Roboto,Arial,sans-serif;font-weight:900}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:20px 16px 24px}
+.schild{display:inline-block;background:var(--yellow);border:3px solid var(--dark);border-radius:10px;padding:6px 18px;font-size:clamp(20px,5.4vw,32px);line-height:1.25}
+.karte{background:#fff;border-radius:16px;padding:20px;margin-top:16px}
+h2{font-size:clamp(18px,4.6vw,23px);line-height:1.3;outline:none}
+.tipp{margin-top:6px}
+.antwort{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid #8FA3BD;border-radius:12px;padding:12px 14px;margin-top:10px;min-height:52px;cursor:pointer}
+.antwort i{flex:none;width:24px;height:24px;border:2px solid var(--navy);border-radius:50%;font:bold 16px/20px Arial;text-align:center}
+.mehr .antwort i{border-radius:5px}
+.antwort[aria-checked=true]{border-color:var(--navy);background:#DCE9FA}
+.antwort[aria-checked=true] i{background:var(--navy);color:#fff}
+.antwort.ok{border-color:var(--green);background:#DDF3EA}.antwort.ok i{background:var(--green);border-color:var(--green);color:#fff}
+.antwort.no{border-color:#C62F2F;background:#FFE3E3}.antwort.no i{background:#C62F2F;border-color:#C62F2F;color:#fff}
+.antwort:disabled{cursor:default;color:inherit}
+@media(hover:hover){.antwort:not(:disabled):hover{border-color:var(--navy)}}
+.btn{display:block;width:100%;border:0;border-radius:30px;background:var(--navy);color:#fff;font-size:18px;padding:14px;margin-top:16px;cursor:pointer;min-height:52px}
+.btn:disabled{background:#DCE6F2;color:#56647A;cursor:default}
+:focus-visible{outline:4px solid var(--dark);outline-offset:2px}
+.info{margin-top:14px}.info b{display:block;font-size:20px}
+.zahl{font-size:clamp(44px,13vw,72px);line-height:1.1;color:var(--navy)}
+.liste{list-style:none;padding:0}.liste li{padding:14px 0;border-top:2px solid #DCE6F2}.liste li:first-child{border:0}
+.liste b.k{display:inline-block;border-radius:20px;padding:1px 12px;color:#fff;background:var(--green);margin-bottom:4px}.liste b.k.f{background:#C62F2F}
+#welt{position:sticky;bottom:0;height:calc(var(--strasse) + 100px);overflow:hidden;flex:none;pointer-events:none;background:linear-gradient(transparent,var(--sky) 24px)}
+.land{position:absolute;left:0;bottom:var(--strasse);width:100%;height:80px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20900%20130%22%20width%3D%22900%22%20height%3D%22130%22%3E%3Crect%20x%3D%2234%22%20y%3D%2295%22%20width%3D%225%22%20height%3D%2235%22%20fill%3D%22%23DE7A00%22/%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2282%22%20rx%3D%2216%22%20ry%3D%2225%22%20fill%3D%22%231F7A5C%22/%3E%3Crect%20x%3D%2290%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%2292%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2247%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22116%22%20y%3D%2247%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2269%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22116%22%20y%3D%2269%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2291%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22116%22%20y%3D%2291%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22138%22%20y%3D%2264%22%20width%3D%2246%22%20height%3D%2266%22%20fill%3D%22%23FBAA19%22/%3E%3Crect%20x%3D%22146%22%20y%3D%2273%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22164%22%20y%3D%2273%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22146%22%20y%3D%2295%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22164%22%20y%3D%2295%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22186%22%20y%3D%2246%22%20width%3D%2246%22%20height%3D%2284%22%20fill%3D%22%23DCE6F2%22/%3E%3Crect%20x%3D%22194%22%20y%3D%2255%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22212%22%20y%3D%2255%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22194%22%20y%3D%2277%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22212%22%20y%3D%2277%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22194%22%20y%3D%2299%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22212%22%20y%3D%2299%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22304%22%20y%3D%2295%22%20width%3D%225%22%20height%3D%2235%22%20fill%3D%22%23DE7A00%22/%3E%3Cellipse%20cx%3D%22306%22%20cy%3D%2282%22%20rx%3D%2216%22%20ry%3D%2225%22%20fill%3D%22%231F7A5C%22/%3E%3Crect%20x%3D%22344%22%20y%3D%2295%22%20width%3D%225%22%20height%3D%2235%22%20fill%3D%22%23DE7A00%22/%3E%3Cellipse%20cx%3D%22346%22%20cy%3D%2282%22%20rx%3D%2216%22%20ry%3D%2225%22%20fill%3D%22%231F7A5C%22/%3E%3Crect%20x%3D%22420%22%20y%3D%2276%22%20width%3D%22150%22%20height%3D%2254%22%20fill%3D%22%23DCE6F2%22/%3E%3Crect%20x%3D%22430%22%20y%3D%2235%22%20width%3D%2215%22%20height%3D%2245%22%20fill%3D%22%23FA5757%22/%3E%3Cpath%20d%3D%22M458%2076V48l36%2028V48l36%2028V48l36%2028z%22%20fill%3D%22%23264C84%22/%3E%3Crect%20x%3D%22654%22%20y%3D%2295%22%20width%3D%225%22%20height%3D%2235%22%20fill%3D%22%23DE7A00%22/%3E%3Cellipse%20cx%3D%22656%22%20cy%3D%2282%22%20rx%3D%2216%22%20ry%3D%2225%22%20fill%3D%22%231F7A5C%22/%3E%3Crect%20x%3D%22720%22%20y%3D%2297%22%20width%3D%2276%22%20height%3D%2233%22%20fill%3D%22%23FA5757%22/%3E%3Crect%20x%3D%22799%22%20y%3D%2297%22%20width%3D%2276%22%20height%3D%2233%22%20fill%3D%22%23FBAA19%22/%3E%3Crect%20x%3D%22758%22%20y%3D%2263%22%20width%3D%2276%22%20height%3D%2233%22%20fill%3D%22%23264C84%22/%3E%3C/svg%3E") 0 100%/554px 80px repeat-x}
+.teer{position:absolute;left:0;right:0;bottom:0;height:var(--strasse);background:var(--navy);border-top:5px solid var(--dark)}
+#linie{position:absolute;left:0;right:0;bottom:calc(var(--strasse)*.28);height:4px;background:linear-gradient(90deg,#fff 54%,transparent 54%) 0 0/78px 4px repeat-x}
+#lkw{position:absolute;left:4%;bottom:calc(var(--strasse) - 24px);width:min(230px,56vw);overflow:visible}
+#ampel{position:absolute;left:calc(4% + min(230px,56vw) + 14px);bottom:calc(var(--strasse) - 16px);width:30px;height:104px}
+#ampel::after{content:"";position:absolute;left:12px;top:62px;bottom:0;width:6px;background:var(--dark)}
+#ampel div{background:var(--dark);border-radius:7px;width:30px;height:66px;padding:5px 7px}
+#ampel s{display:block;width:16px;height:16px;border-radius:50%;background:#4A4F5C;margin-bottom:4px}
+#ampel.rot s:nth-child(1){background:var(--red)}#ampel.gelb s:nth-child(2){background:var(--yellow)}#ampel.gruen s:nth-child(3){background:#3DE07A}
+#schiff{display:none;margin-top:12px;background:var(--sky);border-radius:12px;padding-top:14px;overflow:hidden}#schiff svg{width:min(320px,80%);display:block;margin:0 auto -2px;animation:wipp 4s ease-in-out infinite}
+#schiff::after{content:"";display:block;height:30px;background:#A9D6FF;position:relative}
+@keyframes wipp{50%{transform:translateY(5px) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){#schiff svg{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="welt" aria-hidden="true"><div class="land" id="land"></div><div class="teer"></div><div id="linie"></div><div id="ampel" class="rot"><div><s></s><s></s><s></s></div></div><svg id="lkw" viewBox="0 18 310 112" aria-hidden="true"><rect x="10" y="25" width="190" height="78" rx="5" fill="#6DB6FF"/><rect x="14" y="29" width="182" height="70" fill="#264C84"/><path d="M29 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M44 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M59 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M74 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M89 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M104 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M119 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M134 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M149 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M164 29v70" stroke="#6DB6FF" stroke-width="1.5"/><path d="M179 29v70" stroke="#6DB6FF" stroke-width="1.5"/><rect x="20" y="48" width="170" height="31" fill="#264C84"/><text x="105" y="70" text-anchor="middle" font-size="18" fill="#fff">TARIF-TOUR</text><rect x="12" y="103" width="250" height="8" fill="#1B1B1F"/><path d="M204 111V20h5v91z" fill="#1B1B1F"/><path d="M212 111V39l10-9h23l15 33 25 7 7 10v31z" fill="#FA5757"/><path d="M234 66V41h9l9 25z" fill="#A9D6FF"/><rect x="286" y="84" width="8" height="9" fill="#fff"/><g class="rad" style="transform-origin:36px 115px"><circle cx="36" cy="115" r="13" fill="#1B1B1F"/><circle cx="36" cy="115" r="8" fill="#fff"/><circle cx="36" cy="110" r="1.8" fill="#264C84"/><circle cx="40.8" cy="113.5" r="1.8" fill="#264C84"/><circle cx="38.9" cy="119" r="1.8" fill="#264C84"/><circle cx="33.1" cy="119" r="1.8" fill="#264C84"/><circle cx="31.2" cy="113.5" r="1.8" fill="#264C84"/></g><g class="rad" style="transform-origin:65px 115px"><circle cx="65" cy="115" r="13" fill="#1B1B1F"/><circle cx="65" cy="115" r="8" fill="#fff"/><circle cx="65" cy="110" r="1.8" fill="#264C84"/><circle cx="69.8" cy="113.5" r="1.8" fill="#264C84"/><circle cx="67.9" cy="119" r="1.8" fill="#264C84"/><circle cx="62.1" cy="119" r="1.8" fill="#264C84"/><circle cx="60.2" cy="113.5" r="1.8" fill="#264C84"/></g><g class="rad" style="transform-origin:175px 115px"><circle cx="175" cy="115" r="13" fill="#1B1B1F"/><circle cx="175" cy="115" r="8" fill="#fff"/><circle cx="175" cy="110" r="1.8" fill="#264C84"/><circle cx="179.8" cy="113.5" r="1.8" fill="#264C84"/><circle cx="177.9" cy="119" r="1.8" fill="#264C84"/><circle cx="172.1" cy="119" r="1.8" fill="#264C84"/><circle cx="170.2" cy="113.5" r="1.8" fill="#264C84"/></g><g class="rad" style="transform-origin:233px 115px"><circle cx="233" cy="115" r="13" fill="#1B1B1F"/><circle cx="233" cy="115" r="8" fill="#fff"/><circle cx="233" cy="110" r="1.8" fill="#264C84"/><circle cx="237.8" cy="113.5" r="1.8" fill="#264C84"/><circle cx="235.9" cy="119" r="1.8" fill="#264C84"/><circle cx="230.1" cy="119" r="1.8" fill="#264C84"/><circle cx="228.2" cy="113.5" r="1.8" fill="#264C84"/></g><g class="rad" style="transform-origin:270px 115px"><circle cx="270" cy="115" r="13" fill="#1B1B1F"/><circle cx="270" cy="115" r="8" fill="#fff"/><circle cx="270" cy="110" r="1.8" fill="#264C84"/><circle cx="274.8" cy="113.5" r="1.8" fill="#264C84"/><circle cx="272.9" cy="119" r="1.8" fill="#264C84"/><circle cx="267.1" cy="119" r="1.8" fill="#264C84"/><circle cx="265.2" cy="113.5" r="1.8" fill="#264C84"/></g></svg></div>
+<template id="schiffbild"><svg viewBox="0 0 320 125" aria-hidden="true"><rect x="70" y="57" width="30" height="18" fill="#FA5757"/><rect x="102" y="57" width="30" height="18" fill="#264C84"/><rect x="134" y="57" width="30" height="18" fill="#FBAA19"/><rect x="166" y="57" width="30" height="18" fill="#fff"/><rect x="198" y="57" width="30" height="18" fill="#264C84"/><rect x="230" y="57" width="30" height="18" fill="#FA5757"/><rect x="70" y="37" width="30" height="18" fill="#FBAA19"/><rect x="102" y="37" width="30" height="18" fill="#fff"/><rect x="134" y="37" width="30" height="18" fill="#264C84"/><rect x="166" y="37" width="30" height="18" fill="#FA5757"/><rect x="198" y="37" width="30" height="18" fill="#fff"/><rect x="230" y="37" width="30" height="18" fill="#FBAA19"/><rect x="70" y="17" width="30" height="18" fill="#264C84"/><rect x="102" y="17" width="30" height="18" fill="#FA5757"/><rect x="134" y="17" width="30" height="18" fill="#fff"/><rect x="166" y="17" width="30" height="18" fill="#FBAA19"/><rect x="198" y="17" width="30" height="18" fill="#FA5757"/><rect x="18" y="8" width="43" height="70" fill="#fff"/><rect x="24" y="16" width="31" height="10" fill="#264C84"/><rect x="31" y="0" width="13" height="8" fill="#FA5757"/><path d="M0 76h320l-35 48H24z" fill="#1B1B1F"/><text x="155" y="106" text-anchor="middle" font-size="17" fill="#fff">TARIFVERTRAG</text></svg></template>
+<script>
+const FRAGEN=[{"f": "Was bedeutet Tarifautonomie?", "m": false, "a": [["Der Staat legt die Löhne fest", false], ["Gewerkschaften und Arbeitgeber handeln Tarifverträge ohne Einmischung des Staates aus", true], ["Jeder Betriebsrat bestimmt die Löhne selbst", false], ["Jeder Beschäftigte verhandelt allein", false]], "e": "Die Grundlage ist Art. 9 Abs. 3 GG."}, {"f": "Wer kann einen Tarifvertrag abschließen?", "m": true, "a": [["Eine Gewerkschaft", true], ["Der Betriebsrat", false], ["Ein Arbeitgeberverband", true], ["Ein einzelner Arbeitgeber", true]], "e": "Siehe § 2 TVG. Der Betriebsrat schließt Betriebsvereinbarungen ab."}, {"f": "Welche Reihenfolge stimmt, wenn es bis zum großen Streik kommt?", "m": false, "a": [["Streik, Forderung, Einigung, Verhandlung, Schlichtung", false], ["Verhandlung, Streik, Forderung, Schlichtung, Einigung", false], ["Forderung, Verhandlung, Schlichtung, Streik, Einigung", true], ["Schlichtung, Forderung, Verhandlung, Einigung, Streik", false]], "e": "Das ist der volle Ablauf. Oft einigt man sich schon früher."}, {"f": "Was gilt während der Friedenspflicht?", "m": false, "a": [["Löhne dürfen nicht steigen", false], ["Es darf nicht für neue Tarifforderungen gestreikt werden", true], ["Niemand darf kündigen", false], ["Überstunden sind verboten", false]], "e": "Während der Laufzeit des Tarifvertrags soll Ruhe herrschen."}, {"f": "Was wird im Manteltarifvertrag geregelt?", "m": true, "a": [["Urlaubstage", true], ["Höhe der Ausbildungsvergütung", false], ["Wöchentliche Arbeitszeit", true], ["Prozentuale Lohnerhöhung", false]], "e": "Lohntarif = wie viel Geld. Manteltarif = welche Bedingungen."}, {"f": "Firma X ist in keinem Arbeitgeberverband, muss sich aber trotzdem an den Branchentarif halten. Warum?", "m": false, "a": [["Wegen der Aussperrung", false], ["Wegen der Friedenspflicht", false], ["Weil der Betriebsrat es so will", false], ["Weil der Tarifvertrag für allgemeinverbindlich erklärt wurde", true]], "e": "Das erklärt das Bundesministerium für Arbeit und Soziales auf gemeinsamen Antrag der Tarifpartner (§ 5 TVG)."}, {"f": "Die Aussperrung ist ein Kampfmittel der Gewerkschaften.", "m": false, "a": [["Wahr", false], ["Falsch", true]], "e": "Aussperren können nur Arbeitgeber. Das Kampfmittel der Gewerkschaften ist der Streik."}];
+const $=s=>document.querySelector(s),app=$('#app'),ampel=$('#ampel'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let nr=0,erg=[],weg=0,fahrt=false;
+const neu=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const mischen=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function zeichne(a){
+  $('#land').style.backgroundPositionX=-a+'px';$('#linie').style.backgroundPositionX=-a+'px';
+  const r=$('#lkw').clientWidth/310*13;document.querySelectorAll('.rad').forEach(e=>e.style.transform='rotate('+a/r+'rad)');
+}
+// Ampel wird gruen, LKW faehrt zur naechsten Ampel
+function fahre(fertig){
+  if(fahrt)return;fahrt=true;
+  const start=weg,strecke=Math.max(innerWidth,600)+300,dauer=ruhig?1:1900,t0=performance.now();
+  ampel.className='gruen';
+  let neuAmpel=false,fertigGerufen=false;
+  (function schritt(t){
+    const u=Math.min(1,Math.max(0,(t-t0)/dauer)),k=u<.5?2*u*u:1-2*(1-u)*(1-u),d=k*strecke;
+    if(!neuAmpel&&d>strecke/2){neuAmpel=true;ampel.className='rot'}
+    if(u>=.35&&!fertigGerufen){fertigGerufen=true;fertig()}
+    ampel.style.transform='translateX('+(neuAmpel?strecke-d:-d)+'px)';
+    zeichne(start+d);
+    if(u<1)requestAnimationFrame(schritt);else{weg=start+d;fahrt=false}
+  })(t0);
+}
+function zeige(...teile){app.replaceChildren(...teile);scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function start(){
+  nr=0;erg=[];
+  const k=neu('div','karte');k.append(neu('h2','','Bist du fit in Tarifverhandlungen?'),neu('p','tipp',FRAGEN.length+' kurze Fragen. Nach jeder Frage siehst du sofort, ob du richtig liegst, und am Ende dein Ergebnis.'));
+  const b=neu('button','btn','Losfahren');b.onclick=()=>fahre(frage);k.append(b);
+  zeige(neu('h1','schild','Tarifverhandlungen'),k);
+}
+function frage(){
+  const f=FRAGEN[nr],k=neu('div','karte'+(f.m?' mehr':'')),h=neu('h2','',f.f);h.id='f';
+  k.append(h);if(f.m)k.append(neu('p','tipp','Mehrere Antworten sind richtig.'));
+  const g=neu('div');g.setAttribute('role',f.m?'group':'radiogroup');g.setAttribute('aria-labelledby','f');
+  const liste=f.a.length>2?mischen(f.a):f.a;
+  const b=neu('button','btn','Prüfen');b.disabled=true;
+  const knoepfe=liste.map(([txt,ok])=>{
+    const x=neu('button','antwort');x.type='button';x.setAttribute('role',f.m?'checkbox':'radio');x.setAttribute('aria-checked','false');
+    const i=neu('i');x.append(i,neu('span','',txt));
+    x.onclick=()=>{
+      if(!f.m)knoepfe.forEach(y=>{if(y.x!==x){y.x.setAttribute('aria-checked','false');y.i.textContent=''}});
+      const an=f.m?x.getAttribute('aria-checked')!=='true':true;
+      x.setAttribute('aria-checked',an);i.textContent=an?'✓':'';
+      b.disabled=!knoepfe.some(y=>y.x.getAttribute('aria-checked')==='true');
+    };
+    g.append(x);return{x,i,ok,txt};
+  });
+  const info=neu('div','info');info.setAttribute('role','status');
+  b.onclick=()=>{
+    const gew=knoepfe.filter(y=>y.x.getAttribute('aria-checked')==='true'),ok=knoepfe.every(y=>y.ok===gew.includes(y));
+    erg.push({ok,gew:gew.map(y=>y.txt)});
+    knoepfe.forEach(y=>{y.x.disabled=true;if(y.ok){y.x.classList.add('ok');y.i.textContent='✓'}else if(gew.includes(y)){y.x.classList.add('no');y.i.textContent='✗'}});
+    info.append(neu('b','',ok?'Richtig!':gew.some(y=>y.ok)?'Nicht ganz.':'Leider falsch.'),neu('span','',f.e));
+    if(!fahrt)ampel.className=ok?'gelb':'rot';
+    nr++;b.textContent=nr<FRAGEN.length?'Weiterfahren':'Zum Ergebnis';
+    b.onclick=()=>fahre(nr<FRAGEN.length?frage:ende);
+    b.scrollIntoView({block:'center',behavior:ruhig?'auto':'smooth'});
+  };
+  k.append(g,info,b);
+  zeige(neu('h1','schild','Frage '+(nr+1)+' von '+FRAGEN.length),k);
+}
+function ende(){
+  const p=erg.filter(x=>x.ok).length,n=FRAGEN.length,k=neu('div','karte');
+  k.append(neu('h2','','Dein Ergebnis'),neu('div','zahl',p+' von '+n),neu('p','',p===n?'Perfekt, alles richtig! Der Tarifvertrag ist unterschrieben.':p>=n*.7?'Stark, das sitzt schon fast komplett.':p>=n*.4?'Guter Anfang. Schau dir unten die Erklärungen an.':'Da ist noch Luft nach oben. Lies die Erklärungen und versuch es nochmal.'));
+  const s=neu('div');s.id='schiff';s.style.display='block';s.append($('#schiffbild').content.cloneNode(true));k.append(s);
+  const b=neu('button','btn','Nochmal fahren');b.onclick=()=>fahre(start);k.append(b);
+  const l=neu('div','karte'),u=neu('ul','liste');l.append(neu('h2','','Deine Antworten'));
+  FRAGEN.forEach((f,i)=>{const li=neu('li');li.append(neu('b','k'+(erg[i].ok?'':' f'),erg[i].ok?'✓ Richtig':'✗ Falsch'),neu('p')); li.lastChild.append(neu('strong','',(i+1)+'. '+f.f));
+    if(!erg[i].ok)li.append(neu('p','','Deine Antwort: '+erg[i].gew.join(', ')));
+    li.append(neu('p','','Lösung: '+f.a.filter(a=>a[1]).map(a=>a[0]).join(', ')),neu('p','',f.e));u.append(li)});
+  l.append(u);zeige(neu('h1','schild','Angekommen!'),k,l);
+}
+start();
+</script>
+</body>
+</html>
